@@ -1,4 +1,12 @@
-import type { CategoryProductsParams, ProductListParams } from './api'
+import { keepPreviousData, queryOptions } from '@tanstack/react-query'
+import {
+  type CategoryProductsParams,
+  type ProductListParams,
+  getCategories,
+  getProduct,
+  getProducts,
+  getProductsByCategory,
+} from './api'
 
 export const productKeys = {
   all: ['products'] as const,
@@ -11,4 +19,29 @@ export const productKeys = {
   details: () => [...productKeys.all, 'detail'] as const,
   detail: (id: string | number) =>
     [...productKeys.details(), String(id)] as const,
+}
+
+export const productQueries = {
+  list: (params: ProductListParams = {}) =>
+    queryOptions({
+      queryKey: productKeys.list(params),
+      queryFn: () => getProducts(params),
+    }),
+  byCategory: (params: CategoryProductsParams) =>
+    queryOptions({
+      queryKey: productKeys.byCategory(params),
+      queryFn: () => getProductsByCategory(params),
+      placeholderData: keepPreviousData,
+    }),
+  categories: () =>
+    queryOptions({
+      queryKey: productKeys.categories(),
+      queryFn: getCategories,
+      staleTime: 5 * 60 * 1000,
+    }),
+  detail: (id: string | number) =>
+    queryOptions({
+      queryKey: productKeys.detail(id),
+      queryFn: () => getProduct(id),
+    }),
 }

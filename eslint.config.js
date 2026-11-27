@@ -14,9 +14,9 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
+      ...pluginQuery.configs['flat/recommended'],
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
-      ...pluginQuery.configs['flat/recommended'],
     ],
     languageOptions: {
       globals: globals.browser,
